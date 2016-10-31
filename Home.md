@@ -1,3 +1,3 @@
 Welcome to the checkers wiki!
 
-[Ordinary Sequents](_osequents)
+[Modal Logics](_modal)
