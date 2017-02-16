@@ -31,4 +31,6 @@ Marco and Tomer met on 19/1/2017
 
 # Future plans
  * Add S4 and target temporal provers
+
+# [Fest paper](_fest_paper)
  
