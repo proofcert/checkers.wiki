@@ -24,3 +24,9 @@ Of course, this approach blurs the line between a focused proof system and a non
 * Marco starts extending the above layer with other modal logics
 * Tomer adds other kernels on top of that and rebuild the support for the last two versions of checkers
 
+### Step 1
+Simple and required just changing the precedence of the operators &-&, etc.
+In order to use elpi, download the program, initialize the TJPATH containing all required files and run elpi on the main file (run with elpi -test when the goal is called main). Elpi doesnt require compilation and can work with both mod/sig files and elpi files
+
+### Step 2
+For this phase, we need to be able to create a kernel for LMF based on the AiML paper. 
