@@ -19,14 +19,24 @@ Of course, this approach blurs the line between a focused proof system and a non
 ## Steps
 
 1. Target LKF and convert it to ELPI style
-* Modify lmf-singlefocus layer to a kernel + syntax + certificate interefaces + fpc from the output of the kernel to the LKF kernel
-* Test the above
-* Marco starts extending the above layer with other modal logics
-* Tomer adds other kernels on top of that and rebuild the support for the last two versions of checkers
+2. Modify lmf-singlefocus layer to a kernel + syntax + certificate interfaces + fpc from the output of the   kernel to the LKF kernel
+3. Test the above
+4. Marco starts extending the above layer with other modal logics
+    * Note, we can create all additional modal rules in the same kernel and control which one to use using experts!
+    * Is there any interesting property we can gain of that, except cleaner code?
+5. Tomer adds other kernels on top of that and rebuild the support for the last two versions of checkers
 
 ### Step 1
 Simple and required just changing the precedence of the operators &-&, etc.
-In order to use elpi, download the program, initialize the TJPATH containing all required files and run elpi on the main file (run with elpi -test when the goal is called main). Elpi doesnt require compilation and can work with both mod/sig files and elpi files
+In order to use elpi, download the program, initialize the TJPATH containing all required files and run elpi on the main file (run with elpi -test when the goal is called main). Elpi doesnt require compilation and can work with both mod/sig files and elpi files. Use Elpi version of LFMTP 2016. Some later ones seem not to work properly with checkers.
 
 ### Step 2
 For this phase, we need to be able to create a kernel for LMF based on the AiML paper. 
+First, I created the rules as written in the paper. It should be noted that the modal rule do not
+require higher-order quantification any more since we use labels externally and not as P(x) for label x.
+We still need implication so we cannot use prolog, for example, unless we use tricks which will add new
+clauses to the KB. The certificates interface was changed as well.
+
+### Step 3
+In order to check it, I would like to be able to certify nested-sequents using this kernel. Once it does, I will add support for outputting the result, which will then be checked by the lkf kernel.
+One requirement here is to use exactly the same certificate for both lmf and lkf kernels. This will allow us to switch between the two but will keep the certificate a bit complex.
